@@ -1,0 +1,9 @@
+GOAL: The student computes Pearson's r between distance and butterfly count after deciding what each blank means: a zero for a completed survey, truly missing for an uncompleted one.
+DESCRIPTION: A CSV of 22 sites (site, distance in km, butterfly count, survey status) is downloaded. The text says a blank count in a completed survey means no butterflies were seen. Two surveys are marked "Not completed". The student gives r to 3 dp in one numerical box.
+STRUCTURE: One part, one box, one tree (`prt1`).
+RANDOMIZATION: Twenty completed sites lie at about 1 to 20 km (jitter ±0.4). The ten nearest have counts of 40 to 50 plus 1 or 2 per site plus noise of ±15; the ten farthest are blank (zero). Two uncompleted sites lie at 0.1 to 0.4 km. Counts are redrawn until r of the counted sites alone is 0.2 to 0.45, r with zeros is -0.6 or below, and treating all 22 blanks as zero changes r by at least 0.02. Rows are shuffled.
+ANSWER TESTS: r over the 20 completed surveys, blanks as 0, rounded to 3 dp, within 0.002.
+FEEDBACK: The r from dropping every blank row gets 0, with an explanation and a scatter plot. The r from setting all 22 blanks to zero gets 0.2, with an explanation that the two uncompleted counts are unknown. Other answers get a hint about the blanks. A correct answer opens feedback with plots and the key lesson that NA has two meanings. The worked solution explains why the correlation changes sign.
+KEYWORDS: Pearson's correlation coefficient; data cleaning; missing values versus recorded zeros; using a status variable to treat blanks; effect of dropping rows on a correlation, correlation, Pearson correlation coefficient, missing values, NA, blank cells, zero counts, data cleaning, survey status, butterfly survey, ecology, distance, data download
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

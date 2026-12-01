@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>missing values 1</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A survey of 100 farms asked about maize, sorghum and millet. For each crop, farms were asked:</p><ol><li>Did you grow this crop last year?</li><li>If yes, did you sell any of it?</li><li>If yes, what was your income from sales?</li></ol><p><button type="button" onclick="downloadFarmSurvey(this)">Download data (CSV)</button></p><p>Use the dataset to answer the following questions. You may need to decide how to interpret the missing entries.</p><p>1(a). Which crop generated the <strong>highest average income from sales per farm growing that crop</strong>?</p><p>[[input:ans1]] [[validation:ans1]]</p><p>1(b). Which crop generated the <strong>lowest average income from sales per farm growing that crop</strong>?</p><p>[[input:ans2]] [[validation:ans2]]</p><p>[[feedback:prt1]]</p><p>2. What is the mean income from sales per farm growing <strong>{@q2_crop@}</strong>? Give your answer as a decimal, rounded to two decimal places (2 d.p.).</p><p>[[input:ans3]] [[validation:ans3]]</p><p>[[feedback:prt3]]</p><script>
+(function () {
+ const rows = {#dataset#};
+ const header = ["Farm","Maize_grown","Maize_sold","Maize_sales_income","Sorghum_grown","Sorghum_sold","Sorghum_sales_income","Millet_grown","Millet_sold","Millet_sales_income"];
+ const csv = [header.join(",")].concat(rows.map(row => row.join(","))).join("\r\n");
+ window.downloadFarmSurvey = function(button) {
+   const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href=url; a.download="farm_survey.csv";
+   document.body.appendChild(a); a.click(); a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+})();
+</script>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* 100 farms. Each row: farm ID, then grow/sold/income for each crop.
+   Missing incomes are represented by "NA" in the CSV. */
+crops:["Maize","Sorghum","Millet"];
+grow_prob:[75,65,70];
+sale_prob:[65,38,80];
+base_income:[90,145,95];
+income_range:[61,51,41];
+make_crop(j):=block([g,s,v],
+ g:if rand(100)<grow_prob[j] then 1 else 0,
+ s:if g=1 and rand(100)<sale_prob[j] then 1 else 0,
+ v:if s=1 then rand(income_range[j])+base_income[j] else "NA",
+ [g,s,v]
+);
+make_farm(i):=block([a,b,c],
+ a:make_crop(1),b:make_crop(2),c:make_crop(3),
+ append([i],a,b,c)
+);
+/* Deliberately reproduce the original diagnostic reversal, while
+   varying all 100 farm records and their income values. */
+grow_count(j):=sum(dataset[i][3*j-1],i,1,100);
+sold_count(j):=sum(dataset[i][3*j],i,1,100);
+sales_total(j):=sum(if dataset[i][3*j]=1 then dataset[i][3*j+1] else 0,i,1,100);
+accepted:false;
+attempts:0;
+while not accepted and attempts<1000 do (
+ attempts:attempts+1,
+ dataset:makelist(make_farm(i),i,1,100),
+ ng:makelist(grow_count(j),j,1,3),
+ ns:makelist(sold_count(j),j,1,3),
+ totals:makelist(sales_total(j),j,1,3),
+ means:makelist(totals[j]/ng[j],j,1,3),
+ observed_means:makelist(totals[j]/ns[j],j,1,3),
+ all_means:makelist(totals[j]/100,j,1,3),
+ best_index:1,
+ worst_index:1,
+ observed_best:1,
+ observed_worst:1,
+ all_best:1,
+ all_worst:1,
+ for j:2 thru 3 do (
+  if means[j]>means[best_index] then best_index:j,
+  if means[j]<means[worst_index] then worst_index:j,
+  if observed_means[j]>observed_means[observed_best] then observed_best:j,
+  if observed_means[j]<observed_means[observed_worst] then observed_worst:j,
+  if all_means[j]>all_means[all_best] then all_best:j,
+  if all_means[j]<all_means[all_worst] then all_worst:j
+ ),
+ accepted:is(best_index=3 and worst_index=2
+             and observed_best=2 and observed_worst=3)
+);
+ta_best:crops[best_index];
+ta_worst:crops[worst_index];
+ma_1:makelist([crops[j],is(j=best_index)],j,1,3);
+ma_2:makelist([crops[j],is(j=worst_index)],j,1,3);
+q2_index:rand(3)+1;
+q2_crop:crops[q2_index];
+ta_3:float(round(100*means[q2_index])/100);
+alt_observed:observed_means[q2_index];
+alt_all:all_means[q2_index];
+/* Accept rounding to 2 decimal places (absolute tolerance 0.0051). */
+
+complete_ids:sublist(makelist(i,i,1,100),lambda([k],dataset[k][4] # "NA" and dataset[k][7] # "NA" and dataset[k][10] # "NA"));
+complete_n:length(complete_ids);
+complete_means:if complete_n>0 then makelist(sum(if member(i,complete_ids) then dataset[i][3*j+1] else 0,i,1,100)/complete_n,j,1,3) else [0,0,0];
+complete_best:1;
+complete_worst:1;
+if complete_n>0 then for j:2 thru 3 do (if complete_means[j]>complete_means[complete_best] then complete_best:j,if complete_means[j]<complete_means[complete_worst] then complete_worst:j);
+alt_complete:if complete_n>0 then complete_means[q2_index] else -999999;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@q2_crop@} | {@totals@} | {@ng@} | {@ns@}</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Mary Sayuni</p><p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p><p id="reviewer">Dan Kelly</p><p id="description"></p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ma_1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ma_2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>ta_3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[correct_pair:if ans1=ta_best and ans2=ta_worst then 1 else 0;
+observed_pair:if ans1=crops[observed_best] and ans2=crops[observed_worst] then 1 else 0;
+all_pair:if ans1=crops[all_best] and ans2=crops[all_worst] then 1 else 0;
+complete_pair:if complete_n>0 and ans1=crops[complete_best] and ans2=crops[complete_worst] then 1 else 0;]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>correct ranking</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>correct_pair</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Your ranking is consistent with average sales income among farms that grew each crop.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>node-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>observed sales only</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>observed_pair</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your ranking is consistent with using only recorded sales incomes, or with replacing missing incomes by the observed mean. Consider the farms that grew a crop but sold none: should they contribute to its average?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>node-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>all farms denominator</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>all_pair</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your ranking is consistent with replacing every missing income by zero. Some farms did not grow a crop. Should they count in the average for farms growing it?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>node-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>complete rows across crops</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>complete_pair</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your ranking is consistent with excluding farms that have missing income for any crop. Does missing information about one crop make a farm's recorded income for another crop unusable?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>node-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>other ranking</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Recheck which farms belong in each crop average. A farm that grew a crop but sold none has zero sales income; a farm that never grew it is not included in the average for farms growing that crop.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>node-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[correct_mean:if is(abs(float(ans3-ta_3))<=0.0051) then 1 else 0;
+observed_only:if is(abs(float(ans3-float(round(100*alt_observed)/100)))<=0.0051) then 1 else 0;
+all_farms:if is(abs(float(ans3-float(round(100*alt_all)/100)))<=0.0051) then 1 else 0;
+complete_only:if complete_n>0 and is(abs(float(ans3-float(round(100*alt_complete)/100)))<=0.0051) then 1 else 0;]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>correct numerical mean</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>correct_mean</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Farms that grew the crop but sold none contribute zero sales income; farms that did not grow it are excluded from this mean.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>node-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>mean among sellers only</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>observed_only</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your result is consistent with averaging only recorded sales incomes. Replacing missing entries with the observed mean gives the same numerical average, so this answer cannot distinguish those approaches. What about farms that grew the crop but sold none?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>node-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>mean across all 100 farms</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>all_farms</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your result is consistent with treating all missing incomes as zero and dividing by all 100 farms. But some farms never grew this crop. Should they be included?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>node-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>complete rows across crops</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>complete_only</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your result is consistent with excluding farms that have missing income for other crops too. Does a missing entry for maize make a recorded millet income unusable?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>node-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>other numerical result</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>node-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer does not match the expected average or the most common alternative calculations. Check which farms you included and what income you assigned to each.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>node-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>766382234</deployedseed>
+    <deployedseed>1385186126</deployedseed>
+    <deployedseed>659133753</deployedseed>
+    <deployedseed>1821788129</deployedseed>
+    <deployedseed>1521746292</deployedseed>
+    <deployedseed>1648618228</deployedseed>
+    <deployedseed>1454693563</deployedseed>
+    <deployedseed>1625344872</deployedseed>
+    <deployedseed>1944660833</deployedseed>
+    <deployedseed>1777464209</deployedseed>
+    <deployedseed>696566202</deployedseed>
+    <deployedseed>1993916139</deployedseed>
+    <deployedseed>1169651549</deployedseed>
+    <deployedseed>1210017344</deployedseed>
+    <deployedseed>1420680205</deployedseed>
+    <deployedseed>883759535</deployedseed>
+    <deployedseed>2130767947</deployedseed>
+    <deployedseed>1804150212</deployedseed>
+    <deployedseed>883239853</deployedseed>
+    <deployedseed>996318757</deployedseed>
+  </question>
+</quiz>

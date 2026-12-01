@@ -1,0 +1,14 @@
+# Metadata — top/STACK-for-Statistics-and-Probability/test-Box-Plot-matched-with-dotplots.xml
+
+## Entry 1 — community bank seed
+
+- **Source:** IDEMS's Moodle course "STACK for Statistics and Probability", a Moodle XML export of 2026-11-27.
+- **Title:** test- Box Plot matched with dotplots
+- **Licence:** not stated.
+- **Changed:** written out import-safe; plan written by code.
+
+## Entry 2 — quality pass (STACKER issue #74, 2026-11-27)
+
+- **Changed:** the random data drawn with Box-Muller, `m + s*sqrt(-2*log(1-rand(1.0)))*cos(2*%pi*rand(1.0))`, in place of `quantile_normal(rand(1.0), m, s)` (6 places): the same normal distribution
+- **Why:** Maxima's quantile_normal fails to converge on some draws (bf-newton: failed to converge), the data is never built and the question breaks on that variant: on 4 of 20 seeds in a question of this bank; Box-Muller needs no inversion
+- **Checked:** STACKER's tools/check_open_bank.py before: fails STACK's checks; after: grading problems.

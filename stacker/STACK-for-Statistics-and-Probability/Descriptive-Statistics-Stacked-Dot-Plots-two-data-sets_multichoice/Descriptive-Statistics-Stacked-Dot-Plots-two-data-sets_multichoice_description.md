@@ -1,0 +1,9 @@
+GOAL: The student compares two dot plots by eye and chooses statements about which variety is taller on average and which varies more.
+DESCRIPTION: Two stacked dot plots (JSXGraph) show heights in cm of samples of maize varieties V1 and V2. Four radio-button questions with three options each, in fixed order: A, which variety is taller on average (V1, V2, neither); B, centre(V1) > , < or ≈ centre(V2); C, which variety varies more (V1, V2, no large difference); D, spread(V1) > , < or ≈ spread(V2).
+STRUCTURE: Four radio inputs (`ans1` to `ans4`) shown together, each with its own tree. A and B ask the same thing, as do C and D; the trees for B and D also tell the student whether their two answers agree (no marks).
+RANDOMIZATION: `mean1` is 100 to 200; `aa` is -1, 0 or 1 and `mean2` = `mean1` + (10 to 20) × `aa`. `sd1` is 5 to 9 and `sd2` = `sd1` × `bb` with `bb` one of 1/3, 1/2, 1, 2, 3. Both samples have the same size, 30 to 99, drawn from normal distributions and rounded; when `aa` = 0 the second sample is shifted so the means match.
+ANSWER TESTS: A and B: option 2 if `aa` > 0, 1 if `aa` < 0, 3 if `aa` = 0 (`ta1_c`, `ta2_c`). C and D: option 2 if `bb` > 1, 1 if `bb` < 1, 3 if `bb` = 1 (`ta3_c`, `ta4_c`).
+FEEDBACK: A right answer gets 1 with the two sample means or standard deviations. For A, an answer that follows the direction of the sample means gets 0.5 with a note that the gap is small; for C the same 0.5 branch is meant for the standard deviations; D has that branch with 0 marks, and B has none. A wrong answer gets 0 with the actual means or standard deviations. B and D add a consistency line. Penalty 0.1. There is no worked solution.
+KEYWORDS: dot plots; measures of centre; measures of spread; comparing distributions, dot plot, stacked dot plot, compare distributions, centre, spread, variability, multiple choice, maize heights
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

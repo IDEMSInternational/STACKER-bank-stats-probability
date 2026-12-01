@@ -1,0 +1,9 @@
+GOAL: Append two rainfall datasets whose units, column order and station names differ, then read yearly, regional and single-year totals from the combined data.
+DESCRIPTION: Made-up rainfall data from two Ghanaian stations, Elamat and Palstond, come in two downloadable files: 1990-1999 (rainfall in mm) and 2000-2016 (rainfall in cm, plus sunshine hours). The student combines them and answers: (1) which year had the least overall rainfall (dropdown of the years 1990..2016); (2) which region had more rainfall over 1990-2016 (dropdown: Palstond, Elamat, Unknown); (3) the total rainfall across both stations in 2016, to 2 decimal places (algebraic box).
+STRUCTURE: Three boxes marked together by a single tree, `prt1`, which gives the mark only when all three are right. Its feedback appears once, below part 3.
+RANDOMIZATION: None: the values are fixed.
+ANSWER TESTS: (1) 1992. (2) Elamat. (3) 1869.80, checked by exact equality with the number (1869.8 also matches). All three must be right for the mark of 1; anything else scores 0.
+FEEDBACK: Named combinations of mistakes get 0 with a diagnosis and a plot: 2013 / Palstond / 186.98 (units not converted); 1992 with Palstond or Unknown and 1869.80 (station names not matched, so 2000-16 stations are unknown); 2013 / Elamat with 1869.8 or 186.98, and 1992 / Palstond with 17567.7 or 175677 (column order ignored). Any other answer gets a prompt to look at overall rainfall each year and use R-Instat's Append dialogue. Every message links to a worked solution on IDEMS's e-campus. Penalty 0.1.
+KEYWORDS: appending data frames; converting cm to mm; matching column names and order; totals by group; R-Instat, append, combine datasets, data frames, rainfall, unit conversion, data cleaning, R-Instat, totals, Ghana
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

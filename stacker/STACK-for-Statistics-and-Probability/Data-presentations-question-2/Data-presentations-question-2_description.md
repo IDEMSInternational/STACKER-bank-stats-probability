@@ -1,0 +1,9 @@
+GOAL: The student tallies categorical survey data into a frequency table, converts each count to a pie-chart angle, and picks the pie chart that matches.
+DESCRIPTION: A list of `total` survey answers is shown as letters (H = house, A = apartment, M = mobile home, C = condominium). Part a is a table with columns house, apartment, mobile home, condominium and two rows: the count of each type and its pie-chart angle in degrees (count / total × 360, rounded); each of the eight cells is a box taking a whole number. Part b shows four JSXGraph pie charts, each sector labelled with its angle, and asks which one represents the data, chosen from a drop-down list.
+STRUCTURE: Nine boxes shown together: four counts (`ans1` to `ans4`), four angles (`ans5` to `ans8`) and the drop-down `ans9`, each with its own tree. The angles are marked against the true values, not against the student's counts.
+RANDOMIZATION: The counts are drawn: `aa` (H) 1 to 3, `bb` (A) 3 to 4, `cc` (C) 1 to 2, `dd` (M) 4 to 6. The list shows the letters grouped (all H, then A, then C, then M), not shuffled. The drop-down options are shuffled, but the correct chart is always the one labelled Pie chart 1.
+ANSWER TESTS: Counts by algebraic equivalence with `aa`, `bb`, `cc`, `dd`; angles with `angle_H`, `angle_A`, `angle_C`, `angle_M`, each round(count × 360 / total); decimals are refused. The drop-down must be "Pie chart 1".
+FEEDBACK: No specific mistakes are recognised: 1 or 0 per box, penalty 0.1 per wrong try. The worked solution gives the angle formula, the completed table and the correct pie chart.
+KEYWORDS: frequency tables from raw categorical data; pie chart sector angle as count over total times 360 degrees; rounding angles to whole degrees; reading pie charts, pie chart, sector angle, frequency table, tally, categorical data, data presentation, housing, survey, degrees, 360
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

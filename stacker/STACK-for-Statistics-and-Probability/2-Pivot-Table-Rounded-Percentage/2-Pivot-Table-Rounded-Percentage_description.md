@@ -1,0 +1,9 @@
+GOAL: Build a two-way pivot table from a farm survey and give two conditional percentages and one joint percentage, rounded to whole numbers, linking a farmer group with a crop variety.
+DESCRIPTION: The student downloads a CSV of 91 to 99 farmers (sex, village, variety) and gives three percentages to the nearest whole number, each in an algebraic box followed by a % sign: (1) the percentage of the named group (male, female, north or south farmers) planting Variety {@quest_var@}; (2) of those planting that variety, the percentage in the group; (3) the percentage of all farmers who are in the group and plant the variety. Decimals are not allowed.
+STRUCTURE: Three parts shown together, one tree each; part 3's tree also reads part 1's box through a leftover variable (see notes).
+RANDOMIZATION: Sex male with probability 0.4, village north with 0.2, Variety A with 0.2 to 0.8, drawn independently per row; 91 to 99 rows; the grouping, group and variety are drawn at random.
+ANSWER TESTS: Each answer is the percentage rounded to a whole number; the test accepts within 0.5, so only that whole number.
+FEEDBACK: Each part recognises, within 0.5: the wrong denominator (two kinds), the wrong numerator (variety total or group total over all rows), a ratio of the two margins, and the raw count instead of a percentage; all score 0 with a message pointing to the right group, the 2x2 table, or dividing and multiplying by 100. No general feedback or worked solution.
+KEYWORDS: percentages from counts; conditional and joint relative frequency; two-way contingency (pivot) tables; rounding to the nearest whole number, pivot table, percentage, rounded percentage, conditional percentage, joint percentage, two-way table, contingency table, survey, farmers, sex, village, crop variety
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

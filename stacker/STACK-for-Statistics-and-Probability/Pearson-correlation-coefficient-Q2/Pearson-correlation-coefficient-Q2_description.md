@@ -1,0 +1,9 @@
+GOAL: The student computes Pearson's r for seven students' absences and grades with the computational formula, and states the direction of the association.
+DESCRIPTION: A table of seven students (A to G) gives the number of absences X and the final grade Y. Student A's XY, X² and Y² are filled in; the student fills XY, X² and Y² for students B to G (18 boxes). From the rows code and the left-out part, they also appear to enter the totals ΣX, ΣY and ΣX², r to 2 dp, and choose from three radio options: positive association, negative association, or no correlation. There are 23 boxes in all: algebraic boxes plus one radio.
+STRUCTURE: All parts are shown together and marked independently against the teacher's values.
+RANDOMIZATION: The seven X values are drawn from 0-19 and the seven Y values from 0-99, independently. The three radio options are shuffled.
+ANSWER TESTS: Each product, square and total is an exact integer, checked by what appears to be the default algebraic-equivalence test. r is the computational-formula value rounded to 2 dp: the exact value or anything within 0.01 gets full marks, both checks silent. The radio answer is "positive" when r > 0, "negative" when r < 0, and "No correlation" only when r is exactly 0.
+FEEDBACK: No specific feedback; every box is right or wrong. The worked solution shows the completed table with all sums, the formula with its terms explained, and the substitution.
+KEYWORDS: Pearson correlation coefficient, computational formula with sums of products and squares, sign of r, positive and negative association, Pearson correlation, correlation coefficient, r, sum of products, sum of squares, absences, grades, association, bivariate data, table
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

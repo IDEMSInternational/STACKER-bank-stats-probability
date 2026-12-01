@@ -1,0 +1,9 @@
+GOAL: The question is meant to have the student work out age-group "growth rates" from two censuses and use them to project each age group to 1990.
+DESCRIPTION: A table gives the female population of Trinidad in five age groups for 1960 and 1975, and a 5x5 Leslie-type matrix is shown symbolically. The student enters five rates p_1 to p_5 to 3 dp, then fills a 1990 column with one projected count per age group. There are 10 algebraic boxes, shown together.
+STRUCTURE: The rate boxes and projection boxes are shown together, each with its own tree. The projections are marked against the teacher's values, not the student's rates.
+RANDOMIZATION: Each age group's 1960 and 1975 counts are drawn independently in steps of 500, with the same ranges as the other Trinidad questions (0-14: 60000-65000 down to 60+: 35000-40000).
+ANSWER TESTS: p_1 = V(2,1975)/V(1,1960), p_2 = V(3,1975)/V(2,1960), p_3 = V(4,1975)/V(3,1960), and p_4 = p_5 = V(5,1975)/V(4,1960), each to 3 dp. Each rate's first node appears to use the default algebraic-equivalence test, with 0.25 for an answer within 0.01. Each projection is ceiling((1 + p_k) × the 1960 count of group k), an exact integer with decimals forbidden.
+FEEDBACK: For the rates, an answer within 0.01 gets 0.25 and a "wrong number of decimal places" message. The projections have no partial credit. The worked solution computes p_1 and states the rule "1990 population = 1975 population × (1 + growth rate)". It applies this to the 1975 counts and stops at p_4 (no p_5 and no 60+ projection).
+KEYWORDS: population projection; growth or survival ratios between age groups; Leslie matrix, population projection, growth rate, female population, age groups, Leslie matrix, demography
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

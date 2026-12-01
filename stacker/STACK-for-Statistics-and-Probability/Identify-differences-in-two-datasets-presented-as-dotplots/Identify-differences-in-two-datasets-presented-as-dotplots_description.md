@@ -1,0 +1,9 @@
+GOAL: The student compares two dot plots of maize heights by eye, judging which variety has the larger centre and which is more spread out.
+DESCRIPTION: Two stacked dot plots (JSXGraph, fixed points) show plant heights (cm) for varieties V1 and V2. Four radio-button questions follow, each with three options: (a) how the heights compare (V1 taller on average, V2 taller, neither); (b) how the centres compare (centre(V1) > centre(V2), <, about equal); (c) how the variability compares (V1 more variable, V2 more variable, no large difference); (d) how the spreads compare (spread(V1) > spread(V2), <, about equal).
+STRUCTURE: Four parts shown together. (b) asks the same as (a) in other words and (d) the same as (c); the trees for (b) and (d) also say whether the two answers agree, for no marks.
+RANDOMIZATION: V1's mean is 100 to 200; V2's mean is the same, or 10 to 20 cm above or below. V1's standard deviation is 5 to 9; V2's is V1's times 1/3, 1/2, 1, 2 or 3. Both samples have the same size, 30 to 99, drawn as rounded normal values. When the means are meant to be equal, V2's sample is shifted so that the sample means match exactly.
+ANSWER TESTS: Each part is the option matching how the variant was set up (mean direction, or the SD ratio above, below or equal to 1).
+FEEDBACK: (a) a wrong answer that matches the direction of the sample means earns half marks, with a message that the difference is small; otherwise the message gives both means. (c) a wrong answer matching `sda1` earns half marks with a similar message about the standard deviations; otherwise both SDs are given. (b) and (d) carry the agreement message. There is no worked solution.
+KEYWORDS: dot plots; comparing two distributions; measures of centre; measures of spread and variability, dot plot, compare distributions, centre, spread, variability, maize heights, by eye
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

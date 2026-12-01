@@ -1,0 +1,9 @@
+GOAL: Use a pivot table of a simulated farm survey to find a conditional proportion in each direction and a joint proportion of the whole sample.
+DESCRIPTION: The student downloads a CSV of 91..99 farmers, each with sex (male/female), village (north/south) and crop variety (A/B). Three algebraic boxes ask, for one group (for example female farmers or the north village) and one variety: (1) the proportion of the group planting that variety; (2) of those planting the variety, the proportion in the group; (3) the proportion of all farmers who are in the group and plant the variety.
+STRUCTURE: Three independent parts shown together, marked by `prt1`, `prt2` and `prt3`.
+RANDOMIZATION: The number of farmers is drawn from 91..99, the chance of Variety A from 0.2..0.8, and every farmer's sex, village and variety at random (male 0.4, north 0.2). The group (sex or village, and which level) and the variety are drawn.
+ANSWER TESTS: (1) joint count / group count; (2) joint count / variety count; (3) joint count / number of farmers. All exact fractions, any equivalent form; decimals are refused as invalid.
+FEEDBACK: Each part recognises a wrong denominator (two kinds), a wrong numerator (two kinds) and a mix-up of the group and variety counts, all for 0 with a short hint. An answer written over 100 is read as a percentage: right after rounding scores 0.9, within 1 point scores 0.5, otherwise 0 with a message. No worked solution. Penalty 0.1.
+KEYWORDS: pivot tables, two-way tables, conditional proportions, joint proportions, choosing the right denominator, proportion versus percentage, pivot table, two-way table, proportion, conditional proportion, joint proportion, denominator, farm survey, crop variety, sex, village, spreadsheet
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

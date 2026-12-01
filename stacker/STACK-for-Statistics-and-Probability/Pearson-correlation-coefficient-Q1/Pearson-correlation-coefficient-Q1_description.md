@@ -1,0 +1,9 @@
+GOAL: The student completes a deviation table for five (x, y) pairs and computes Pearson's correlation coefficient from its totals.
+DESCRIPTION: The student is shown five x values and five y values. A second table has the columns x−M_x, y−M_y, (x−M_x)², (y−M_y)² and their product, with one cell left blank in each row: the y-deviation of row 1, the x-deviation of row 2, the squared x-deviation of row 3, the squared y-deviation of row 4, and the product in row 5. The student also enters the total of (y−M_y)² and the total of the products, then r from the given formula. There are 8 algebraic boxes.
+STRUCTURE: All boxes are shown together in one table and marked independently against the teacher's values. Neighbouring cells already show the other entries, which lets the student check or back out each blank.
+RANDOMIZATION: x_1 is an integer from 60 to 64, and the other x's follow in steps of 2. y_1 is one of 2.4, 2.6 or 2.8, and the other y's add 0.1, 0.2, 0.4 and 0.4 in turn.
+ANSWER TESTS: The y-deviation of row 1 must be given to exactly 2 dp (numerical decimal-places test). The x-deviation of row 2 (−2), the squared x-deviation of row 3 (0) and the product in row 5 appear to use the default algebraic-equivalence test. The squared y-deviation of row 4 must be given to 4 dp, and the sum of squared y-deviations to 3 dp. The sum of products and r (the key rounded to 4 dp) appear to use algebraic equivalence.
+FEEDBACK: Right or wrong only; no mistakes are recognised. The worked solution repeats the full table with every cell filled, the totals, the substitution into the formula and r, and calls it a strong positive correlation.
+KEYWORDS: mean; deviations; sums of squares; sum of cross products; Pearson correlation, Pearson correlation, correlation coefficient, deviations, sum of squares, cross products, bivariate data
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

@@ -1,0 +1,9 @@
+GOAL: Use a pivot table on simulated yield data from a fertiliser-by-variety experiment to find a summary statistic overall, for one variety, and for one treatment combination.
+DESCRIPTION: The student downloads a CSV of 60 yields (3 fertilisers × 2 varieties × 10 replications). Each of three algebraic boxes asks, to 2 decimal places: (1) the mean, minimum or maximum of all yields; (2) the same kind of statistic for Variety 1; (3) the same kind of statistic for Variety 1 with Fertiliser 1.
+STRUCTURE: Three independent parts shown together, marked by `prt1`, `prt2` and `prt3`.
+RANDOMIZATION: Yields are 50 plus fertiliser and variety effects plus normal noise (sd 5), drawn fresh in each variant. The statistic asked in each part (`quest_expr1`, `quest_expr2`, `quest_expr3`) is drawn from mean, minimum and maximum.
+ANSWER TESTS: Each key is the statistic rounded to 2 decimal places. Parts 1 and 2 test it with AlgEquiv; part 3 with NumDecPlaces (2 places required).
+FEEDBACK: In every part, an answer within 0.01 but not right to 2 places scores 0.5 with a reminder about 2 decimal places. Another of the summary statistics gets 0 with a note on choosing the statistic in Excel's pivot table. Parts 2 and 3 also recognise the statistic taken over all the data (0, with a note on filtering), and part 3 the statistic for Fertiliser 2 instead of 1. Other wrong answers get general pivot-table advice. The general feedback is a link to a guide on pivot tables, not a worked solution. Penalty 0.1.
+KEYWORDS: pivot tables, summary statistics (mean, minimum, maximum), filtering and grouping by factors, two-factor experiments, rounding to 2 d.p., pivot table, spreadsheet, Excel, summary statistics, mean, minimum, maximum, yield, fertiliser, variety, factorial experiment, filtering
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

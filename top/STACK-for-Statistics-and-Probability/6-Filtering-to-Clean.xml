@@ -1,0 +1,824 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>6: Filtering to Clean</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A survey was conducted, involving 100 farmers, wherein they were provided with a questionnaire. The dataset contains information on three key variables resulting from this simulated survey: Age, Variety, and Yield. </p><p><a href="[[textdownload name="data_set.csv"]]{@stack_csv_formatter(rest(data_set), first(data_set))@}[[/textdownload]]">Download Data</a></p><br><p>To look at this data, we would like to know if younger or older farmers plant different varieties, and get different yields as a consequence. But to do that, we need to make sure that we are getting the right information. Before we can ask our question, we need to look at the variables. So the purpose of these questions are to check we are ready for analysis. We suggest using filtering techniques to clean the dataset to address the following questions.</p><br><p>1. What is the mean yield of this data set? 
+<br>Give your answer to the nearest whole number.</p><p>[[input:ans1]] [[validation:ans1]]</p><p>[[feedback:prt1]]</p><br><p>2. What is the mean age of the farmers in this data set? 
+<br>Give your answer to 2 decimal place.</p><p>[[input:ans2]] [[validation:ans2]]</p><p>[[feedback:prt2]]</p><br><p>3. How many farmers plant the {@quest3_option@} variety?</p><p>[[input:ans3]] [[validation:ans3]]</p><p>[[feedback:prt3]]</p><br><p>What is the relationship between the farmer's age and yield if you look at a scatterplot?</p><p>[[input:ans4]] [[validation:ans4]]</p><p>[[feedback:prt4]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution: cleaning the farmers' survey</h3><p>Before calculating statistics, inspect the data for values that are impossible or labels that refer to the same category. A cleaning decision should be recorded and, where possible, checked against the original survey.</p><h4>1. Yield</h4><p>The dataset includes one negative yield. A negative harvested yield is implausible. Two treatments are recognized here:</p><ul><li><strong>Exclude the suspicious observation:</strong> the mean of the 99 remaining positive yields is {@decimalplaces(mean_yield_ignoring_errors,0)@} (nearest whole number).</li><li><strong>Correct the sign, if verified:</strong> the mean using all 100 yields after replacing the negative value with its absolute value is {@decimalplaces(mean_yield_correcting_errors,0)@}.</li></ul><p>Do not automatically change a negative value to a positive one in real data: confirm the transcription error if possible. The mean calculated without cleaning is {@decimalplaces(mean_yield_with_errors,0)@}, illustrating the effect of the suspicious entry.</p><h4>2. Age</h4><p>One age is unusually large and is consistent with a year of birth rather than an age. Two approaches are recognized:</p><ul><li><strong>Exclude the suspicious observation:</strong> the mean of the 99 remaining ages is {@decimalplaces(mean_age_ignoring_errors,2)@}.</li><li><strong>Interpret the entry as a birth year, if verified:</strong> using the simulation's reference year 2023, the mean of the 100 corrected ages is {@decimalplaces(mean_age_correcting_errors,2)@}.</li></ul><p>The mean without cleaning is {@decimalplaces(mean_age_with_errors,2)@}. In actual survey data, the reference date and the respondent's birthday matter for an exact age.</p><h4>3. Variety</h4><p>Different text entries can denote the same category. For the requested <strong>{@quest3_option@}</strong> variety, the standardized count is <strong>{@number_all_alt_names@}</strong>.</p><table border="1" cellpadding="5" cellspacing="0"><tr><th>Category</th><th>Labels to combine</th></tr><tr><td>New</td><td>New, new, N, n, Nouveau, nouveau, nouv.</td></tr><tr><td>Traditional</td><td>Traditional, traditional, T, t, Traditionnelle, traditionnelle, trad.</td></tr></table><p>Build a table of unique labels, assign a standard category to each, and count each farmer once.</p><h4>4. Age and yield</h4><p>The simulation generates yield independently of age, so there is no underlying age effect built into the data. Nevertheless, a finite random sample may show an apparent association. Inspect the scatter plot of corrected age and yield:</p><p>{@plot([discrete, age_yield_plot],[x,0,70],[xlabel,"Age"],[y,0,ceiling(last(sort(corr_yield_list))/10000)*10000],[ylabel,"Yield"],[style,[points,2]],[point_type,asterisk],[plottags,false])@}</p><p>A scatter plot can suggest an association, but observational patterns alone do not demonstrate causation. Here the appropriate answer is <strong>No</strong>, based on how the simulated data were generated.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* ------------- INFORMATION FROM QUESTION AUTHORS */
+
+/* [Factor name, data generation type, data generation info] */
+/* Factor name is given as a string */
+/* Data generation type is one from the list below.
+The generation info is given as a list and contains information both for calculating the 
+correct randomized values which the data should take and the possible errors which can 
+occur in the data:
+For qualitative data, possible errors are given in a list of the actual error value
+For quantitative data, possible errors are given in a list of formulae which can be applied 
+to the correct values (these formula may of course be simply constant values!)
+The desired number of errors should also be given, each possible error in the list is 
+then applied with equal probability */
+
+/* 
+1. "Option from list", [
+    ["Option 1", *probability 1*, errors list],
+    ["Option 2", *probability 2*, errors list], 
+    ...,
+    *number of errors*
+]
+
+2. "Integer in range", [
+    *lower bound*, *upper bound*, *mean* (need to add this functionality), error formulae list, *number of errors*
+]
+
+3. "Sequential index", [
+    *start value*, error formulae list, *number of errors*
+]
+
+4. "Normal distribution", [
+    *mean*, *standard deviation*, error formulae list, *number of errors*
+] 
+*/
+
+factor_info: [
+    ["ID", "Sequential index", 
+        [1, [], 0]
+    ],
+    ["Sex", "Option from list", [
+        ["Male", 0.5, ["M", "m", "male", "man"]], 
+        ["Female", 0.5, ["F", "f", "female", "woman", "fem", "femelle"]],
+        rand_with_step(20,40,1)
+    ]],
+    ["Age", "Integer in range", 
+        [18, 65, 30, [2023-x], 1]
+    ],
+    ["Variety", "Option from list", [
+        ["New", 0.5, ["N", "n", "new", "Nouveau", "nouveau", "nouv."]], 
+        ["Traditional", 0.5, ["T", "t", "traditional", "Traditionnelle", "traditionnelle", "trad."]],
+        rand_with_step(20,40,1)
+    ]],
+    ["Yield", "Normal distribution", 
+        [40000, 10000, [-x], 1]
+    ]
+];
+
+/* Dataset dimensions */
+number_rows: 100;
+
+/* ------------- END AUTHOR INFO */
+
+/* ------------- DATA SET GENERATION */
+column_data: [];
+
+/* Useful variables */
+number_factors: length(factor_info);
+factor_names: makelist(factor_info[i][1], i, 1, number_factors);
+row_list: makelist(i, i, 1, number_rows);
+
+/* Generate data for each factor */
+for factor in factor_info do block(
+    /* "Option from list" factor type */
+    if factor[2] = "Option from list" then block(
+        /* Extract important information */
+        number_options: length(factor[3])-1,
+        option_values: makelist(factor[3][i][1], i, 1, number_options),
+        option_probabilities: makelist(factor[3][i][2], i, 1, number_options),
+        option_errors: makelist(factor[3][i][3], i, 1, number_options),
+        number_errors: last(factor[3]),
+        factor_data: [],
+        
+        /* Generate randomised correct values */
+        /* Assign each option in the list a interval in [0,1] of length equal to the associated probability */
+        value_prob_ranges: makelist(
+            [sum(option_probabilities[j], j, 1, i-1), sum(option_probabilities[j], j, 1, i)], i, 1, number_options
+        ),
+        /* Randomise choice of option by generating a number in [0,1] and determining in which interval it falls */
+        for i: 1 thru number_rows step 1 do block(
+            rn: rand(1.0),
+            for j: 1 thru number_options step 1 do block(
+                if value_prob_ranges[j][1] <= rn and rn < value_prob_ranges[j][2] then factor_data: append(factor_data, [option_values[j]])
+            )
+        ),
+        
+        /* Introduce random errors in random positions */
+        error_rows: sort(rand_selection(row_list, number_errors)),
+        for i: 1 thru number_errors step 1 do block(
+            for j: 1 thru number_options do block(
+                if factor_data[error_rows[i]] = option_values[j] then (factor_data[error_rows[i]]: rand(option_errors[j]))
+            )
+        )
+    )
+    /* "Integer in range" factor type */
+    else if factor[2] = "Integer in range" then block(
+        /* Extract important information */
+        option_errors: factor[3][4],
+        number_errors: factor[3][5],
+        
+        /* Generate randomised correct values */
+        factor_data: makelist(rand_with_step(factor[3][1], factor[3][2], 1), i, 1, number_rows),
+        
+        /* Introduce random errors in random positions */
+        error_rows: sort(rand_selection(row_list, number_errors)),
+        for i: 1 thru number_errors step 1 do (
+            factor_data[error_rows[i]]: ev(rand(option_errors), x=factor_data[error_rows[i]])
+        )
+    )
+    /* "Sequential index" factor type */
+    else if factor[2] = "Sequential index" then block(
+        /* Extract important information */
+        option_errors: factor[3][2],
+        number_errors: factor[3][3],
+        
+        /* Generate randomised correct values */
+        factor_data: makelist(factor[3][1] - 1 + i, i, 1, number_rows),
+        
+        /* Introduce random errors in random positions */
+        error_rows: sort(rand_selection(row_list, number_errors)),
+        for i: 1 thru number_errors step 1 do (
+            factor_data[error_rows[i]]: ev(rand(option_errors), x=factor_data[error_rows[i]])
+        )
+    )
+    /* "Normal distribution" factor type */
+    else if factor[2] = "Normal distribution" then block(
+        /* Extract important information */
+        option_errors: factor[3][3],
+        number_errors: factor[3][4],
+        
+        /* Generate randomised correct values */
+        factor_data: makelist(ceiling(random_normal(factor[3][1], factor[3][2])), i, 1, number_rows),
+        
+        /* Introduce random errors in random positions */
+        error_rows: sort(rand_selection(row_list, number_errors)),
+        for i: 1 thru number_errors step 1 do (
+            factor_data[error_rows[i]]: ev(rand(option_errors), x=factor_data[error_rows[i]])
+        )
+    ),
+    
+    /* Append data for each factor to the dataset */
+    column_data: append(column_data, [factor_data])
+);
+
+/* Rotate the data to be given in rows rather than columns of each factor, also add header row */
+data_set: append([factor_names], makelist(makelist(column_data[j][i], j, 1, number_factors), i, 1, number_rows));
+
+
+/* ------------- OTHER QUESTION VARIABLES */
+
+/* question 1 */
+yield_list: last(column_data);
+mean_yield_with_errors: mean(yield_list);
+mean_yield_ignoring_errors: mean(sublist(yield_list, lambda([x], is(x>0))));
+mean_yield_correcting_errors: mean(create_list(abs(x), x, yield_list));
+
+/* question 2 */
+age_list: column_data[3];
+mean_age_with_errors: mean(age_list);
+mean_age_ignoring_errors: mean(sublist(age_list, lambda([x], is(x<100))));
+mean_age_correcting_errors: mean(create_list(block(if x<100 then return(x) else return(2023-x)), x, age_list));
+
+/* question 3 */
+quest3_option: rand({"new", "traditional"});
+variety_list: column_data[4];
+/* Lists of "correct" variety labels and "alternate"/"erroneous" labels names */
+corr_names: if quest3_option="new" then ["New", "new"] else ["Traditional", "traditional"];
+alt_names: if quest3_option="new" then delete("new", factor_info[4][3][1][3]) else delete("traditional", factor_info[4][3][2][3]);
+/* Number of instances of each variety label in the data set */
+corr_names_count: create_list(length(sublist(variety_list, lambda([y], is(y=x)))), x, corr_names);
+tot_corr_names_count: corr_names_count[1] + corr_names_count[2];
+alt_names_count: create_list(length(sublist(variety_list, lambda([y], is(y=x)))), x, alt_names);
+
+/* Different counts the student could achieve taking different subsets of the correct/alternate labels */
+number_corr_names: [
+    /* Capitalised correct labels only */
+    corr_names_count[1], 
+    /* All correct labels (capitalised and lower case) */
+    tot_corr_names_count
+];
+number_some_alt_names: append(
+    /* All correct labels + any individual alternate label*/
+    makelist(tot_corr_names_count + x, x, alt_names_count),
+    /* All correct labels + any one of letter labels, French labels or abbreviated labels */
+    [tot_corr_names_count + alt_names_count[1] + alt_names_count[2],
+    tot_corr_names_count + alt_names_count[3] + alt_names_count[4],
+    tot_corr_names_count + alt_names_count[5]],
+    /* All correct labels + any two of the above catagories */
+    [tot_corr_names_count + alt_names_count[1] + alt_names_count[2] + alt_names_count[3] + alt_names_count[4],
+    tot_corr_names_count + alt_names_count[1] + alt_names_count[2] + alt_names_count[5],
+    tot_corr_names_count + alt_names_count[3] + alt_names_count[4] + alt_names_count[5]]
+);
+number_all_alt_names: tot_corr_names_count + alt_names_count[1] + alt_names_count[2] + alt_names_count[3] + alt_names_count[4] + alt_names_count[5];
+
+/* Plotting the age of the farmers against the yield */
+corr_age_list: create_list(block(if x<100 then return(x) else return(2023-x)), x, age_list);
+corr_yield_list: create_list(abs(x), x, yield_list);
+age_yield_plot: makelist([corr_age_list[i], corr_yield_list[i]], i, 1, number_rows);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>1. What is the mean yield of this data set?
+<br>{@float(mean_yield_correcting_errors)@}</p><p>2. What is the mean age of the farmers in this data set?
+<br>{@float(mean_age_correcting_errors)@}</p><p>3. How many farmers plant the {@quest3_option@} variety?
+<br>{@number_all_alt_names@}</p><p>4. Does the age of the farmer have an effect on the yield?
+<br>"No"</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Dan Kelly</p><p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p><p id="reviewer"></p><p id="description"></p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>decimalplaces(mean_yield_correcting_errors,0)</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>decimalplaces(mean_age_correcting_errors,2)</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>number_all_alt_names</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans><![CDATA[[["Yes", false], ["No", true]]]]></tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Exclude invalid yield</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>mean_yield_ignoring_errors</tans>
+        <testoptions>0.50001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-diagnostic-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Your result is consistent with a defensible treatment of the dataset. In practice, document which records you retained and why.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-diagnostic-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Correct negative sign</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>mean_yield_correcting_errors</tans>
+        <testoptions>0.50001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-diagnostic-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Your result is consistent with a defensible treatment of the dataset. In practice, document any changes to recorded values and the evidence supporting them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-diagnostic-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Uncleaned mean</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>mean_yield_with_errors</tans>
+        <testoptions>0.50001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-diagnostic-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks as though you may have calculated the mean before checking the data. Inspect the minimum and maximum yields, sort the values, or draw a boxplot to identify observations worth investigating. Then reconsider which values should enter the calculation.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-diagnostic-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Sum instead of mean</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>sum(yield_list[i],i,1,number_rows)</tans>
+        <testoptions>0.50001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-diagnostic-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer looks like a total rather than a mean. After exploring the data with summary statistics or a boxplot, calculate the sum of the values you decide to retain and divide by the number of retained observations.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-diagnostic-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Excluded negative but divided by 100</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>(sum(yield_list[i],i,1,number_rows)-first(sort(yield_list)))/100</tans>
+        <testoptions>0.50001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-diagnostic-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your result suggests that the number of observations used in the denominator may not match the values used in the numerator. Check the number of rows remaining after your filtering decisions, then recalculate the mean.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-diagnostic-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check the data before calculating: inspect minimum and maximum values, and consider a boxplot to find observations worth investigating.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Exclude invalid age</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>mean_age_ignoring_errors</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Your result is consistent with a defensible treatment of the age data. Record how many observations were used in the calculation.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-diagnostic-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Correct birth year</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>mean_age_correcting_errors</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Your result is consistent with a defensible treatment of the age data. Document any corrections and how you justified them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-diagnostic-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Uncleaned age mean</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>mean_age_with_errors</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks as though you may have calculated the mean without first checking the age values. Look at the minimum and maximum, sort the Age column, or use a boxplot or frequency table to spot observations that deserve closer inspection.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-diagnostic-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Age total not mean</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>sum(age_list[i],i,1,number_rows)</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer looks like the sum of the ages rather than their mean. First inspect the distribution using summary statistics, a frequency table or a boxplot. Then divide the total by the number of observations used.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt2-diagnostic-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Excluded age but divided by 100</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>(sum(age_list[i],i,1,number_rows)-last(sort(age_list)))/100</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your result suggests that your denominator may not match the number of observations included in the calculation. Check how many records remain after filtering, then recompute the mean.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt2-diagnostic-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>Correct mean rounded to integer</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>round(mean_age_correcting_errors)</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer appears to have been rounded too early. Check the data and your calculation, then report the mean to two decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>6</falsenextnode>
+        <falseanswernote>prt2-diagnostic-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>6</name>
+        <description>Excluded mean rounded to integer</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>round(mean_age_ignoring_errors)</tans>
+        <testoptions>0.00501</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diagnostic-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer appears to have been rounded too early. Check the data and your calculation, then report the mean to two decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-diagnostic-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Inspect the range of ages and use a boxplot or frequency table to identify observations worth checking before calculating the mean.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Diagnostic counts for the requested variety */
+node_all: is(ans3=number_all_alt_names);
+node_standard: is(ans3=tot_corr_names_count);
+node_capital: is(ans3=corr_names_count[1]);
+node_partial: member(ans3,number_some_alt_names);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>All equivalent labels</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>number_all_alt_names</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-diagnostic-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct. Your count is consistent with grouping the relevant category values together.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-diagnostic-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Capitalized label only</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>corr_names_count[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-diagnostic-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks as though you may not have fully checked the categorical data. Create a frequency table of all distinct entries in the Variety column and examine whether any categories should be grouped before counting.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-diagnostic-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Both standard spellings</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>tot_corr_names_count</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-diagnostic-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your count suggests that some data cleaning may still be needed. Look at a frequency table of the distinct Variety entries, compare their labels, and decide whether they all represent different categories.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt3-diagnostic-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Recognized partial count</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node_partial</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-diagnostic-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your count is consistent with a partial grouping of the category labels. A frequency table of all distinct entries can help you check whether further standardization is needed before counting.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-diagnostic-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Make a frequency table of all distinct Variety entries. Check the labels and decide which entries belong to the requested category before recounting.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description><![CDATA[Correct answer is "No"]]></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans><![CDATA["No"]]></tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct! The simulation generates yield independently of age, so it contains no built-in age effect. Random variation can nevertheless produce an apparent pattern in a sample. A scatter plot can help investigate association, but cannot establish causation.</p><p>Here is a scatter plot of farmer age and yield, with age on the horizontal axis and yield on the vertical axis.</p><p>{@plot([discrete, age_yield_plot],[x,0,70],[xlabel,"Age"],[y,0,ceiling(last(sort(corr_yield_list))/10000)*10000],[ylabel,"Yield"],[style,[points,2]],[point_type,asterisk],[plottags,false])@}</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Look again at whether yield consistently rises or falls with age. An apparent trend in 100 observations need not imply an underlying relationship. In this simulation, yield was generated independently of age, so any observed association arises from random variation.</p><p>Here is a scatter plot of farmer age and yield, with age on the horizontal axis and yield on the vertical axis.</p><p>{@plot([discrete, age_yield_plot],[x,0,70],[xlabel,"Age"],[y,0,ceiling(last(sort(corr_yield_list))/10000)*10000],[ylabel,"Yield"],[style,[points,2]],[point_type,asterisk],[plottags,false])@}</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1777242813</deployedseed>
+    <deployedseed>1528473657</deployedseed>
+    <deployedseed>188340546</deployedseed>
+    <deployedseed>1360870007</deployedseed>
+    <deployedseed>727453249</deployedseed>
+    <deployedseed>1653091498</deployedseed>
+    <deployedseed>2006721091</deployedseed>
+    <deployedseed>2053841546</deployedseed>
+    <deployedseed>1722427987</deployedseed>
+    <deployedseed>805610710</deployedseed>
+    <deployedseed>1381417764</deployedseed>
+    <deployedseed>663202847</deployedseed>
+    <deployedseed>1063474401</deployedseed>
+    <deployedseed>61689789</deployedseed>
+    <deployedseed>1955003686</deployedseed>
+    <deployedseed>2023446034</deployedseed>
+    <deployedseed>628943279</deployedseed>
+    <deployedseed>1012319858</deployedseed>
+    <deployedseed>1660960891</deployedseed>
+    <deployedseed>1243298264</deployedseed>
+  </question>
+</quiz>

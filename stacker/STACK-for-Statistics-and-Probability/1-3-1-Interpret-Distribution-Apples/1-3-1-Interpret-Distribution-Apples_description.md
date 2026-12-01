@@ -1,0 +1,9 @@
+GOAL: Read the shape of a stacked dot plot of apple weights and pick the practical conclusion it supports.
+DESCRIPTION: The student sees a stacked dot plot (JSXGraph) of the weights in grams of {@n@} apples (90 to 130) and is asked what they would conclude from the shape. A single radio-button choice offers five conclusions: nothing stands out beyond a reasonable spread; one weight may have been recorded wrongly; there may be two types or sources of apple; most are fairly heavy with a few lighter; most are fairly light with a few heavier. The text also shows the placeholder line "This would be the question about the data".
+STRUCTURE: One part, one tree.
+RANDOMIZATION: The weight range starts at `dat_min` (200 to 300) and spans 90 to 110 g; bins are 3 g wide. Five data sets are built (normal, bimodal from two well-separated normals, right-skewed gamma, left-skewed gamma, and normal with the largest value multiplied by 1.5), each rescaled to the range and binned. A random permutation picks which one is shown; `dist_type` names it. The five options are shuffled.
+ANSWER TESTS: The one option matching `dist_type` is right.
+FEEDBACK: Right scores 1. If the plot is skewed (either way) and the student chose "recorded wrongly", 0.2 with a message that the extreme values are still within reasonable range of the rest. Every other wrong choice scores 0 with no message. The general feedback is one sentence describing the shape shown (symmetric, skew with a long tail to one side, two clusters, or one value much larger than the rest).
+KEYWORDS: shapes of distributions: symmetric, left and right skew, bimodal, outliers, distribution shape, skewness, bimodal, outlier, stacked dot plot, apple weights
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

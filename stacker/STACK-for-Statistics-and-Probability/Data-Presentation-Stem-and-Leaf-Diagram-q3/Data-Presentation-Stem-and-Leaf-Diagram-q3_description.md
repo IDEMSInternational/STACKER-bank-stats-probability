@@ -1,0 +1,9 @@
+GOAL: The student organises a list of patient ages into a stem-and-leaf diagram by filling in the missing leaves.
+DESCRIPTION: A table of 42 two-digit ages of patients at a clinic is shown, over seven consecutive stems. Below it a stem-and-leaf table gives the stems and most leaves in ascending order, with eight blank boxes where a leaf is missing; the student types a single digit in each box.
+STRUCTURE: Eight boxes (`ans1` to `ans8`) shown together in the table, one per tree (`prt1` to `prt8`). The two boxes on the second stem (`ans2`, `ans3`) are accepted in either order. The boxes on the fourth, fifth and sixth stems (`ans5`, `ans6`, `ans7`) are also checked together as a set, although they sit on different stems.
+RANDOMIZATION: The first stem `s_1` is 0, 1 or 2, and the other six follow consecutively. `l_1` is 1, 2 or 3, and `l_2`, `l_3`, `l_5`, `l_6`, `l_7` are `l_1` plus 1, 2, 3, 5 and 6; `l_4` is drawn separately from 1 to 3, so it is not necessarily between `l_3` and `l_5`.
+ANSWER TESTS: Each box is compared by algebraic equivalence with its leaf; decimals are refused. Keys: `ans1` = `l_4`, `ans2` = `l_1`, `ans3` = `l_3`, `ans4` = `l_4`, `ans5` = `l_5`, `ans6`, `ans7` and `ans8` = `l_7`. On the second stem, the set {`ans2`,`ans3`} equal to {`l_1`,`l_3`} also gets full marks; for `ans5` to `ans7`, the set of the three answers equal to {`l_5`,`l_7`} also gets full marks.
+FEEDBACK: No specific mistakes are recognised: 1 for right, 0 otherwise, penalty 0.1 per wrong try; most trees are quiet. The worked solution shows the data table again and the completed diagram.
+KEYWORDS: stem and leaf diagrams; splitting a two-digit value into stem (tens) and leaf (units); ordering leaves, stem and leaf diagram, stem and leaf plot, stem, leaf, data presentation, raw data, patient ages, clinic, ordered data
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

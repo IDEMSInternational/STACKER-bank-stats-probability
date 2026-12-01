@@ -1,0 +1,9 @@
+GOAL: From simulated mean yields, the student computes the variety contrast at low and high irrigation and their difference, and says what that implies about interaction.
+DESCRIPTION: A table gives simulated mean yields (t/ha) for Varieties A and B at low, medium and high irrigation. The student enters three numbers: B minus A at low irrigation, B minus A at high irrigation, and the difference of these two contrasts; then picks (radio) what the contrasts suggest: unchanged, B's advantage smaller at high irrigation, or B's advantage larger. A hint explains difference-in-differences, and a note warns that this is not a significance test.
+STRUCTURE: Four parts on one page, each worth a quarter. The third and fourth parts depend on the first two in the mathematics, but each is marked against the true value, not the student's earlier answers.
+RANDOMIZATION: `base` 28-36 (tenths of t/ha) and `pattern` 0, 1 or 2. B leads A by 0.8 at low irrigation; at high irrigation it leads by 0.8 (pattern 0), trails by 0.8 (pattern 1) or leads by 1.6 (pattern 2). The radio options are shuffled.
+ANSWER TESTS: The contrasts are 0.8 and then 0.8, -0.8 or 1.6, with a difference of 0, -1.6 or 0.8, accepted in any equivalent form (no tolerance). The radio key is the statement matching the pattern.
+FEEDBACK: "Correct." or the generic "Reconsider what the evidence can establish." for every part. The worked solution states the three values and describes the pattern (constant advantage, a reversal, or a growing advantage), adding that replication and variability would be needed to assess a real interaction.
+KEYWORDS: contrasts; difference in differences; interaction in means; limits of descriptive evidence, interaction, contrast, difference in differences, varieties, irrigation, yield, crop trial, research methods
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

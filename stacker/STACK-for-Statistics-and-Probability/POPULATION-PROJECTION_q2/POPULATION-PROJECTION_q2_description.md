@@ -1,0 +1,9 @@
+GOAL: The student finds the probability that a birth survives 15 years and the fertility entries f1, f2, f3 in the first row of a five-group Leslie matrix.
+DESCRIPTION: A table gives the female population of Trinidad in five age groups for 1960 and 1975, and the births of 1960-1975 by mother's age group (15-29 and 30-44). The student enters p_b to 3 dp. A Leslie matrix is then shown with its survival ratios already filled in, and the student enters f1, f2 and f3 to 3 dp. There are 4 algebraic boxes.
+STRUCTURE: Four independent boxes shown together; f1 to f3 depend in the key on p_b and the fertility rates, but each is marked against the teacher's value only.
+RANDOMIZATION: The age-group counts are drawn as in the other Trinidad questions (steps of 500). The births by 15-29 mothers are drawn from 30000-40000 and by 30-44 mothers from 20000-29000, in steps of 100.
+ANSWER TESTS: p_b = V(1,1975)/(births_1 + births_2) to 3 dp. With f_2 = births_1/(7.5·(V(2,1960)+V(1,1960)·p_1)) and f_3 = births_2/(7.5·(V(3,1960)+V(2,1960)·p_2)), both rounded to 3 dp, the key has f1 = 7.5·p_1·f_2·p_b, f2 = 7.5·p_2·f_3·p_b + 7.5·f_2·p_b and f3 = 7.5·f_3·p_b, each to 3 dp. Each tree's first node appears to use the default algebraic-equivalence test against the 3 dp value; a second node gives 0.25 for anything within 0.01.
+FEEDBACK: An answer within 0.01 gets 0.25 and a "not the right number of decimal places" message; nothing else is recognised. The worked solution shows the population table, p_b, the survival ratios, f_2 and f_3, and the three f's in the matrix.
+KEYWORDS: population projection; Leslie matrix; survivorship; fertility rates; probability a birth survives, population projection, Leslie matrix, fertility, survival probability, births, female population, demography
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->

@@ -1,0 +1,9 @@
+GOAL: From a grouped table of weekly phone-plan costs given by cumulative frequency, the student fills in two missing cumulative frequencies and computes the grouped mean, median, mode, standard deviation and variance.
+DESCRIPTION: The stem asks for "the first four moments about A = 2080" and to round to 2 decimals in all calculations. A table lists eight equal-width cost classes (Ksh) with cumulative frequencies; the cumulative frequencies of classes 3 and 5 are blank boxes. The student then enters (a) the mean, (b) the median, (c) the mode, (d) the standard deviation and (e) the variance, each in an algebraic box.
+STRUCTURE: Seven independent boxes on one page, each with its own tree; no follow-through.
+RANDOMIZATION: Class width 10-100 in steps of 10; the start of the first class from 1000-2900 in steps of 100 (plus the width); eight even frequencies 2-20, some increased by 2, 4 or 6.
+ANSWER TESTS: Every box needs exact equivalence with a value rounded to 2 decimals (or a whole number); there is no tolerance. The mean, median, standard deviation and variance keys use only the first five classes; the mode uses all eight to find the modal class.
+FEEDBACK: Right/wrong only. A worked solution tables boundaries, midpoints, frequencies, cumulative frequencies, fX and f(X−mean)² for five classes and applies the grouped mean, median-interpolation and mode formulas.
+KEYWORDS: grouped frequency distributions, cumulative frequency, class boundaries and midpoints, grouped mean, median and mode by interpolation, variance and standard deviation, grouped data, cumulative frequency, mean, median, mode, standard deviation, variance, class boundaries, midpoints, moments, phone plan cost
+
+<!-- written from the question by Claude Opus, 2026-11-28; edit it and the build keeps your text -->
